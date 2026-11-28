@@ -1,11 +1,12 @@
 # breadsheet-ui - Claude Context
 
+For anyone working on this repo, and their AI assistant. How to contribute: `CONTRIBUTING.md`.
+
 ## Project Overview
 
 React front end for **Breadsheet** — a scheduling tool for long, multi-step recipes (sourdough, pizza, etc.). Helps home cooks visualize step start/finish times and adjust windows to fit their schedule. Front end only; communicates with the `breadsheet` Python/Flask backend via REST API.
 
 - **Live site:** https://breadsheet.com
-- **Deployment:** Google Cloud Storage bucket
 
 ## Tech Stack
 
@@ -39,9 +40,9 @@ npm run preview   # Serve the production build locally
 npm test          # Run test suite (Vitest, watch mode; `npx vitest run` for a single pass)
 ```
 
-- Dev mode reads `.env.development` (backend at `http://localhost:5050`: run the backend with `BOUND_PORT=5050`, since macOS AirPlay holds 5000); build and preview read `.env` (production backend). Tests use a placeholder backend set in `vite.config.js`, since they mock `fetch`
+- Dev mode reads `.env.development.local`: copy `.env.example` there (backend at `http://localhost:5050`, the port in the backend's `.env.example`; macOS AirPlay holds 5000). Build and preview read `.env` (the production backend). Tests use a placeholder backend set in `vite.config.js`, since they mock `fetch`
 - Use `localhost`, not `127.0.0.1`, for both the UI and the backend: browsers treat them as different sites, so the session cookie wouldn't be sent
-- CI (`.github/workflows/tests.yml`) runs `npm ci`, `npx vitest run` and `npm run build` on Node from `.nvmrc` for every PR and push to `main`. Dependabot (`.github/dependabot.yml`) opens monthly grouped npm and GitHub Actions updates, waiting 7 days after a release; when merging one, update the version table above
+- CI (`.github/workflows/tests.yml`) runs `npm ci`, `npm run format:check`, `npx vitest run` and `npm run build` on Node from `.nvmrc` for every PR and push to `main`. Dependabot (`.github/dependabot.yml`) opens monthly grouped npm and GitHub Actions updates, waiting 7 days after a release; when merging one, update the version table above
 - npm 11 skips install scripts for `fsevents` and `@parcel/watcher` and warns about it; both are optional and the build doesn't need them
 
 ## Project Structure
@@ -54,17 +55,17 @@ src/
   data/           # Default values and API endpoint definitions
   helpers/        # Vanilla JS utilities, logically grouped by purpose
   hooks/          # Custom React hooks
-  styles/         # SASS files (.sass, indented syntax)
-coding-style-guide.md   # Authoritative style reference — read before editing
+  styles/         # Sass: .sass (indented syntax), or .scss for new files
+CONTRIBUTING.md   # Setup, pull requests, and the coding standards
 ```
 
 ## Code Style
 
-The full style guide lives at `coding-style-guide.md` in the repo root. Key rules are summarized here.
+The coding standards are in `CONTRIBUTING.md`. Key rules are summarized here.
 
 **Prettier formats** `src`, `index.html` and `vite.config.js` (`.prettierrc.json`: no semicolons, double quotes, lines
 up to 120). Run `npm run format` before committing; CI runs `npm run format:check`. It decides line breaks, including
-how JSX props wrap. It can't read the indented `.sass` syntax, so Sass follows the rules below by hand. Reformat-only
+how JSX props wrap, and formats `.scss`. It can't read the indented `.sass` syntax, so `.sass` follows the rules below by hand. Reformat-only
 commits go in `.git-blame-ignore-revs`.
 
 ### JavaScript / React
@@ -78,7 +79,7 @@ commits go in `.git-blame-ignore-revs`.
 #### Component Naming
 
 - PascalCase, no punctuation
-- Verb-first when a verb is present: `ConvertText.js`, `BtnAddStep.js`
+- Verb-first when a verb is present: `ConvertText.jsx`, `BtnAddStep.jsx`
 - HTML-element prefixes:
 
 | HTML Element | Prefix |
@@ -103,8 +104,9 @@ commits go in `.git-blame-ignore-revs`.
 - Anything that deletes, revokes, cancels or resets uses `btn btn-danger` (red, also in `buttons.sass`), both the first button and the one that confirms it. The way back out ("Keep it", "Keep baking") stays `btn-default`. Don't give components red buttons of their own.
 - Starting something (Start Recipe) uses `btn btn-success` (green, `$color-success`). Links styled as buttons (`a.btn-primary` and the like) keep the button's text color, not link blue.
 
-- **Indented syntax** — no braces, no semicolons
-- Components import the `.sass` files directly and Vite compiles them; don't create or commit compiled `.css` files in `src/styles/` (they're gitignored)
+- **Sass, never plain CSS**, so styles share `_variables.sass` (`@use "variables" as *`). Edit existing `.sass`
+  files in their indented syntax (no braces, no semicolons); a new file may be `.sass` or `.scss`
+- Components import the Sass files directly and Vite compiles them; don't create or commit compiled `.css` files in `src/styles/` (they're gitignored)
 - Variables at the top, in order: **Fonts → Color palette → Layout defaults**
 - Variable names: lowercase, hyphen-separated, operative word first (`$color-primary`, not `$primary-color`)
 - Hex codes: lowercase
@@ -123,14 +125,11 @@ commits go in `.git-blame-ignore-revs`.
 
 ## Deployment Notes
 
-- Build with `npm run build`, then serve the `/dist` folder from a container or GCS bucket
-- `deploy.sh` builds and syncs `/dist` to the `www.breadsheet.com` GCS bucket (hashed assets cached forever, everything else no-cache)
-- API base URL configured via `VITE_BACKEND_URL` environment variable (see `.env` / `.env.development`)
-- Portainer manages the Docker container on the local NUC; rebuild the image after each production build
-- The host's Node version only affects local builds; Docker images pin their own Node base image
+- `npm run build` writes the production site to `/dist`; the maintainer deploys it.
+- The API base URL comes from `VITE_BACKEND_URL` (`.env.example` for local development).
 
 ## Second Rise spec
-The source of truth is `../breadsheet/docs/second-rise.md`, in the sibling checkout. Read it before planning or executing any Second Rise work. Never copy it into this repo; if it needs changes, say so and stop.
+The source of truth is `../breadsheet/docs/second-rise.md`, in the sibling checkout. Read it before planning or executing any Second Rise work. Never copy it into this repo. Don't change it as part of other work: propose spec changes in an issue.
 
 ### Milestone feature toggle
 Second Rise work ships to production hidden, then a milestone is released by changing a default rather than by merging a branch (spec: Decisions, Release).
@@ -164,8 +163,8 @@ recipe editing arrives with the M2 recipe screens (breadsheet-ui#31).
 
 ## Notes for Claude
 
-- The style guide at `coding-style-guide.md` is authoritative — follow it exactly
-- Do not add semicolons to SASS; do not convert to CSS modules or styled-components
+- The coding standards in `CONTRIBUTING.md` are authoritative — follow them exactly
+- Do not add semicolons to `.sass` files; do not convert to plain CSS, CSS modules or styled-components
 - Prefer editing existing components over introducing new abstractions
 - All new components must follow the naming-prefix table and folder-grouping rules
 - `moment` is the date/time library in use — do not introduce `date-fns` or `dayjs` (react-datepicker pulls in `date-fns` internally; don't import it directly)

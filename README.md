@@ -20,6 +20,11 @@ Enter [breadsheet](https://breadsheet.com): a scheduling tool for long bread rec
 
 Focus on the bread, and leave the scheduling to breadsheet.
 
+## Contributing
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to run breadsheet on your own machine, the
+coding standards, and how pull requests work. Report security problems privately, as described in
+[SECURITY.md](SECURITY.md).
+
 ## Attribution
 Using icons from:
 * [FavIcon.io](https://favicon.io/)
