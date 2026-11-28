@@ -62,29 +62,18 @@ coding-style-guide.md   # Authoritative style reference — read before editing
 
 The full style guide lives at `coding-style-guide.md` in the repo root. Key rules are summarized here.
 
+**Prettier formats** `src`, `index.html` and `vite.config.js` (`.prettierrc.json`: no semicolons, double quotes, lines
+up to 120). Run `npm run format` before committing; CI runs `npm run format:check`. It decides line breaks, including
+how JSX props wrap. It can't read the indented `.sass` syntax, so Sass follows the rules below by hand. Reformat-only
+commits go in `.git-blame-ignore-revs`.
+
 ### JavaScript / React
 
 - **ES6+ syntax** always (arrow functions, template literals, destructuring)
-- **Double quotes** for all strings
-- **No semicolons** unless required in new code (older files still have them; don't reformat unrelated lines)
 - **Functional components** — no class-based components
 - **Self-closing JSX tags** wherever possible
 - Separate business logic from UI; separate functional blocks with a blank line
 - Add a comment above each new functional block
-
-#### JSX Props
-
-```jsx
-// 2 or fewer short props → inline
-<button className="btn" onClick={handleSave}>
-
-// 3+ props → one per line; first prop stays inline; closing /> on last-prop line
-<select className="input picklist"
-        name="difficulty"
-        value={recipe.difficulty}
-        onChange={handleChange}
-        required={true}>
-```
 
 #### Component Naming
 

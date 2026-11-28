@@ -4,24 +4,21 @@
 // bearer token. It works for bakes only and expires after 12 hours.
 let token = null
 
-
 export function setPanelToken(value) {
-    token = value || null
+  token = value || null
 }
-
 
 export function panelToken() {
-    return token
+  return token
 }
-
 
 // Reads the token from #t=<token> and removes the fragment from the address bar and history.
 // Returns whether a token is set (from this URL or an earlier one in this page's life).
 export function takePanelTokenFromUrl() {
-    const value = new URLSearchParams(window.location.hash.slice(1)).get("t")
-    if (value) {
-        setPanelToken(value)
-        window.history.replaceState(window.history.state, "", window.location.pathname)
-    }
-    return token !== null
+  const value = new URLSearchParams(window.location.hash.slice(1)).get("t")
+  if (value) {
+    setPanelToken(value)
+    window.history.replaceState(window.history.state, "", window.location.pathname)
+  }
+  return token !== null
 }

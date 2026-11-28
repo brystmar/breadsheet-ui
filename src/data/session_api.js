@@ -7,41 +7,36 @@ import { breadsheetApis } from "./endpoints"
 
 const JSON_HEADERS = { "Content-Type": "application/json" }
 
-
 // Creates a user and signs this browser in; data is { user, key }
 export function signUp(username) {
-    return call(breadsheetApis.users, {
-        method:  "POST",
-        headers: JSON_HEADERS,
-        body:    JSON.stringify({ username })
-    })
+  return call(breadsheetApis.users, {
+    method: "POST",
+    headers: JSON_HEADERS,
+    body: JSON.stringify({ username }),
+  })
 }
-
 
 // Whether signup would accept this username right now (breadsheet#83); data is
 // { username, available: true } or { username, available: false, code, message }
 export function checkUsername(username) {
-    return call(`${breadsheetApis.usernames}/${encodeURIComponent(username)}`)
+  return call(`${breadsheetApis.usernames}/${encodeURIComponent(username)}`)
 }
-
 
 // Exchanges a key for a session cookie; data is { user }
 export function signIn(key) {
-    return call(breadsheetApis.session, {
-        method:  "POST",
-        headers: JSON_HEADERS,
-        body:    JSON.stringify({ key })
-    })
+  return call(breadsheetApis.session, {
+    method: "POST",
+    headers: JSON_HEADERS,
+    body: JSON.stringify({ key }),
+  })
 }
-
 
 // The signed-in user (data is { user }), or a 401 with code "not_signed_in"
 export function getSession() {
-    return call(breadsheetApis.session)
+  return call(breadsheetApis.session)
 }
-
 
 // Signs this browser out (other browsers stay signed in)
 export function signOut() {
-    return call(breadsheetApis.session, { method: "DELETE", headers: JSON_HEADERS })
+  return call(breadsheetApis.session, { method: "DELETE", headers: JSON_HEADERS })
 }
