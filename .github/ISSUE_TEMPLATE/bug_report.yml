@@ -1,0 +1,38 @@
+name: Bug report
+description: Something doesn't work the way it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting it. Found a security problem? Please don't file it here: report it privately (see SECURITY.md).
+        Never paste keys, tokens, sign-in links or webhook addresses into an issue.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Which page, for example `/recipes/country-sourdough` or the bake view.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      description: For example "Safari on iPhone, iOS 26" or "Chrome 140 on Windows".
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Screenshots, error messages, or how often it happens.
