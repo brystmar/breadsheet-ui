@@ -5,9 +5,8 @@
 
 const SUFFIX_PATTERN = /-([a-z0-9]{6})$/
 
-
 // The public suffix at the end of a recipe path segment, or null when it can't have one
 export function suffixFromRecipePath(recipePath = "") {
-    const match = SUFFIX_PATTERN.exec(recipePath)
-    return match ? match[1] : null
+  const match = SUFFIX_PATTERN.exec(recipePath)
+  return match ? match[1] : null
 }

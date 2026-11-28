@@ -1,32 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-	<meta charset="utf-8"/>
-	<!-- favicon -->
-	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
-	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
-	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"/>
-	<link rel="manifest" href="/manifest.json"/>
-	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"/>
-	<meta name="msapplication-TileColor" content="#da532c"/>
-	<!-- /favicon -->
-	<meta name="theme-color" content="#612C00"/>
-	<meta name="viewport" content="width=device-width, initial-scale=1"/>
-	<meta name="description" content="Breadsheet: A recipe scheduling tool for bread and pizza."/>
-	<title>Breadsheet</title>
-</head>
-<body>
-	<noscript>You need to enable JavaScript to run this app.</noscript>
-	<div id="root"></div>
-	<script type="module" src="/src/index.jsx"></script>
-	<!-- GoatCounter: cookieless traffic analytics; App.jsx counts client-side route changes.
+  <head>
+    <meta charset="utf-8" />
+    <!-- favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
+    <meta name="msapplication-TileColor" content="#da532c" />
+    <!-- /favicon -->
+    <meta name="theme-color" content="#612C00" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Breadsheet: A recipe scheduling tool for bread and pizza." />
+    <title>Breadsheet</title>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/index.jsx"></script>
+    <!-- GoatCounter: cookieless traffic analytics; App.jsx counts client-side route changes.
 	     Key-link pages (/k) and Home Assistant's panel (/panel, whose referrer is the user's Home Assistant) are
 	     never counted: a `path` callback that returns null sends nothing. -->
-	<script>
-		window.goatcounter = { path: function (p) {
-			return location.pathname === "/k" || location.pathname.startsWith("/panel") ? null : p } }
-	</script>
-	<script data-goatcounter="https://brystmar.goatcounter.com/count"
-	        async src="//gc.zgo.at/count.js"></script>
-</body>
+    <script>
+      window.goatcounter = {
+        path: function (p) {
+          return location.pathname === "/k" || location.pathname.startsWith("/panel") ? null : p
+        },
+      }
+    </script>
+    <script data-goatcounter="https://brystmar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  </body>
 </html>

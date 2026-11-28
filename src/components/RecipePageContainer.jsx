@@ -1,27 +1,34 @@
-import React from 'react';
-import RecipePage from './RecipePage';
-import { useParams } from 'react-router';
-import "../styles/recipe-attributes.sass";
+import React from "react"
+import RecipePage from "./RecipePage"
+import { useParams } from "react-router"
+import "../styles/recipe-attributes.sass"
 
 // Middleware because I couldn't figure out how to grab the recipeId for
 //   a requested page without useParams.  A hash table would solve this!
 // TODO: Make recipeList a hash table instead of a list
-export default function RecipePageContainer({ recipeList = [{ id: "" }], hasData = false, updateRecipeLength, updateMasterRecipeList }) {
-    let { recipeId } = useParams();
-    let recipeDeets = {};
+export default function RecipePageContainer({
+  recipeList = [{ id: "" }],
+  hasData = false,
+  updateRecipeLength,
+  updateMasterRecipeList,
+}) {
+  let { recipeId } = useParams()
+  let recipeDeets = {}
 
-    for (let i = 0; i < recipeList.length; i++) {
-        if (recipeList[i].id === recipeId) {
-            recipeDeets = recipeList[i];
-            break;
-        }
+  for (let i = 0; i < recipeList.length; i++) {
+    if (recipeList[i].id === recipeId) {
+      recipeDeets = recipeList[i]
+      break
     }
+  }
 
-    return <RecipePage
-        recipeId={recipeId}
-        recipeData={recipeDeets}
-        hasData={hasData}
-        updateRecipeLength={updateRecipeLength}
-        updateMasterRecipeList={updateMasterRecipeList}
+  return (
+    <RecipePage
+      recipeId={recipeId}
+      recipeData={recipeDeets}
+      hasData={hasData}
+      updateRecipeLength={updateRecipeLength}
+      updateMasterRecipeList={updateMasterRecipeList}
     />
+  )
 }
