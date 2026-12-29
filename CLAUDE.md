@@ -21,9 +21,9 @@ Versions as of Dec 2026; `package-lock.json` has the exact ones.
 | Date/time | moment | 2.31 |
 | Date picker | react-datepicker | 9.1 |
 | Misc | react-copy-to-clipboard, qrcode.react | 5.1, 4.2 |
-| Build | vite, @vitejs/plugin-react | 8.3 (Rolldown + Oxc), 6.2 |
+| Build | vite, @vitejs/plugin-react | 8.4 (Rolldown + Oxc), 6.4 |
 | Styling | sass (indented syntax, `@use` modules) | 1.107 |
-| Testing | vitest, jsdom, @testing-library/react, /dom, /jest-dom, /user-event | 5.1, 31.0, 16.3, 10.4, 8.0, 14.6 |
+| Testing | vitest, jsdom, @testing-library/react, /dom, /jest-dom, /user-event | 5.1, 31.3, 16.3, 10.4, 8.0, 14.6 |
 | Formatting | prettier | 3.10 |
 
 - `package.json` sets `"type": "module"`; every JS file is ESM
