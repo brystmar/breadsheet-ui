@@ -23,9 +23,6 @@
 		"format": "prettier --write src index.html vite.config.js",
 		"format:check": "prettier --check src index.html vite.config.js"
 	},
-	"eslintConfig": {
-		"extends": "react-app"
-	},
 	"browserslist": {
 		"production": [
 			">0.2%",
