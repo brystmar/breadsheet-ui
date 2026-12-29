@@ -10,7 +10,7 @@ React front end for **Breadsheet** — a scheduling tool for long, multi-step re
 
 ## Tech Stack
 
-Versions as of the Nov 2026 dependency upgrade ([Second Rise](https://github.com/brystmar/breadsheet/blob/main/docs/second-rise.md) backlog item 1b).
+Versions as of Dec 2026; `package-lock.json` has the exact ones.
 
 | Area | Package | Version |
 |---|---|---|
@@ -20,10 +20,11 @@ Versions as of the Nov 2026 dependency upgrade ([Second Rise](https://github.com
 | Routing | react-router (v8 dropped the separate `react-router-dom` package) | 8.5 |
 | Date/time | moment | 2.31 |
 | Date picker | react-datepicker | 9.1 |
-| Misc | react-copy-to-clipboard | 5.1 |
+| Misc | react-copy-to-clipboard, qrcode.react | 5.1, 4.2 |
 | Build | vite, @vitejs/plugin-react | 8.3 (Rolldown + Oxc), 6.2 |
 | Styling | sass (indented syntax, `@use` modules) | 1.107 |
-| Testing | vitest, jsdom, @testing-library/react, /dom, /jest-dom, /user-event | 5.1, 30.1, 16.3, 10.4, 7.0, 14.6 |
+| Testing | vitest, jsdom, @testing-library/react, /dom, /jest-dom, /user-event | 5.1, 31.0, 16.3, 10.4, 8.0, 14.6 |
+| Formatting | prettier | 3.10 |
 
 - `package.json` sets `"type": "module"`; every JS file is ESM
 - Import routing APIs (`BrowserRouter`, `Routes`, `Route`, `Link`, `useParams`, `MemoryRouter`) from `"react-router"`, not `"react-router-dom"`
@@ -151,15 +152,19 @@ notifications). GoatCounter never counts `/panel` (its referrer would be the use
 Key-based sign-in against `/api/v2/users` and `/api/v2/session` (backend: breadsheet#26).
 - Screens in `src/components/identity/`: `/register` (a live username checklist, then the one-time save-your-key screen), `/signin` (paste a key), `/k` (key link), `/profile` (who's signed in, plus a Devices section on signing in elsewhere; signed out → `/signin`), and `NavAccount` in the header ("Register | Sign in", or "username | Sign out" with the username linking to `/profile`). `/devices` redirects to `/profile`. All gated at M2 except `/k`.
 
-**Recipes are read-only** (breadsheet-ui#45): the backend's v1 recipe writes are off, so the UI has
-no add, edit, delete or Save controls. Start/finish times and step waits still change on the page,
-for planning, but aren't saved. Defaults are managed with the backend's admin key; personal
-recipe editing arrives with the M2 recipe screens (breadsheet-ui#31).
 - Usernames: 3 to 30 characters, only letters, numbers, `_` and `-`, starting with a letter (`usernameChecks()` in `src/helpers/identity.js` mirrors the server).
 - `src/data/session_api.js` makes the calls and returns `{ ok, data }` or `{ ok: false, code, message, retryAfter }`; `useSession()` (`SessionProvider` in `src/index.jsx`) holds the signed-in user and only calls the API at M2.
 - Key links are `/k#<key>`: the key is in the fragment, which never reaches a server. `KeyLink` removes it from the address bar and history before signing in, then turns on M2 for that browser.
 - **The key is the user's only credential.** Keep it in component state only: never `localStorage`/`sessionStorage`, a URL path or query, the console, or analytics. GoatCounter skips `/k` (the `path` callback in `index.html` and the route counter in `App.jsx`).
 - The session cookie is `HttpOnly`, so the UI can't see it; ask `useSession()` instead.
+
+### Recipes, bakes and admin (M2)
+- At `m1`, recipes are read-only (breadsheet-ui#45): the backend's v1 recipe writes are off. Start/finish times and
+  step waits still change on the page, for planning, but aren't saved.
+- At `m2`, signed-in users create, edit and delete their own recipes through `/api/v2` (`src/components/recipe/`,
+  `src/data/recipes_api.js`), and run bakes at `/bakes/<suffix>` (`src/components/bake/`). Anyone can browse `/community`.
+- Default recipes are read-only for users; admins manage them at `/admin/recipes`, with `/admin/users` and
+  `/admin/metrics` beside it (`src/components/admin/`).
 
 ## Notes for Claude
 
